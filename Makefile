@@ -23,7 +23,7 @@ uninstall:
 	gnome-extensions uninstall $(UUID)
 
 pot:
-	./scripts/update-pot.sh
+	bash ./scripts/update-pot.sh
 
 lint:
 	npx eslint .
