@@ -1,0 +1,49 @@
+name: Update Translation Template
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'extension.js'
+      - 'prefs.js'
+      - 'lib/**/*.js'
+      - 'shared/**/*.js'
+      - 'schemas/*.gschema.xml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pot-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  update-pot:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install gettext
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y gettext
+
+      - name: Update po/messages.pot and merge existing .po files
+        run: ./scripts/update-pot.sh
+
+      - name: Commit updated translation files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add po/
+          if git diff --cached --quiet; then
+            echo "No translatable string changes detected."
+            exit 0
+          fi
+          git commit -m "chore(locale): update translation template"
+          git pull --rebase --autostash origin "${{ github.ref_name }}"
+          git push
