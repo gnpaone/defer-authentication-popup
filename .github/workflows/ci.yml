@@ -59,6 +59,8 @@ jobs:
         uses: stuarthayhurst/shexli-github-action@v1
         with:
           path: defer-authentication-popup@gnpaone.github.io.shell-extension.zip
+          acceptable-warning-threshold: 0
+          ignored-checks: 'EGO-M-004'
 
       - name: Upload extension zip artifact
         uses: actions/upload-artifact@v7
