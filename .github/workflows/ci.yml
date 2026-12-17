@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches: '**'
+
+jobs:
+  validate-and-pack:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install GNOME packaging and lint tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            gettext \
+            gnome-shell \
+            libglib2.0-dev-bin \
+            make \
+            shellcheck
+
+      - name: Check metadata, GSettings schema, and JS syntax
+        run: make check
+
+      - name: Run shellcheck on shell scripts
+        run: find . -type f -name "*.sh" -not -path "./node_modules/*" | xargs shellcheck
+
+      - name: Validate gettext templates and translations
+        run: |
+          msgfmt -o /dev/null po/messages.pot
+          for po in po/*.po; do
+            [ -f "$po" ] || continue
+            msgfmt -c -o /dev/null "$po"
+          done
+
+      - name: Setup Node.js and run ESLint
+        uses: actions/setup-node@v7
+        with:
+          node-version: "latest"
+
+      - name: Install ESLint and lint
+        run: |
+          npm install --no-package-lock
+          npm run lint
+
+      - name: Pack extension bundle
+        run: make build
+
+      - name: Inspect packed archive
+        run: unzip -l *.shell-extension.zip
+
+      - name: Upload extension zip artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: defer-authentication-popup-zip
+          path: "*.shell-extension.zip"
