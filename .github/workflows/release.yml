@@ -47,6 +47,7 @@ jobs:
           source-dir: .
           podir: po
           gettext-domain: defer-authentication-popup@gnpaone.github.io
+          force: true
           extra-source: |
             lib
             shared
