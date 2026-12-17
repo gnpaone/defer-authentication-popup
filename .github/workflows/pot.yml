@@ -33,7 +33,7 @@ jobs:
           sudo apt-get install --no-install-recommends -y gettext
 
       - name: Update po/messages.pot and merge existing .po files
-        run: ./scripts/update-pot.sh
+        run: bash ./scripts/update-pot.sh
 
       - name: Commit updated translation files
         run: |

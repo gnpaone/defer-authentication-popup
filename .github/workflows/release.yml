@@ -28,14 +28,18 @@ jobs:
           make check
           make build
 
+      - name: Run Shexli on packed extension
+        uses: stuarthayhurst/shexli-github-action@v1
+        with:
+          path: defer-authentication-popup@gnpaone.github.io.shell-extension.zip
+
       - name: Upload extension artifact
         uses: actions/upload-artifact@v7
         with:
           name: extension-zip
           path: "*.shell-extension.zip"
 
-      - name: Upload to extensions.gnome.org (when EGO secrets are configured)
-        if: ${{ secrets.EGO_USERNAME != '' && secrets.EGO_PASSWORD != '' }}
+      - name: Upload to extensions.gnome.org
         uses: murar8/gnome-extensions-action@0.1.1
         with:
           source-dir: .

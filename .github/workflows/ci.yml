@@ -55,6 +55,11 @@ jobs:
       - name: Inspect packed archive
         run: unzip -l *.shell-extension.zip
 
+      - name: Run Shexli on packed extension
+        uses: stuarthayhurst/shexli-github-action@v1
+        with:
+          path: defer-authentication-popup@gnpaone.github.io.shell-extension.zip
+
       - name: Upload extension zip artifact
         uses: actions/upload-artifact@v7
         with:
