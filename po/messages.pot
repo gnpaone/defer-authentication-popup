@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 19:35+0530\n"
+"POT-Creation-Date: 2026-12-17 15:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -75,7 +75,7 @@ msgid "Authorization Requests"
 msgstr ""
 
 #: lib/notificationManager.js:92 lib/polkitDialog.js:158
-#: lib/polkitInterceptor.js:371
+#: lib/polkitInterceptor.js:390
 msgid "Authenticate"
 msgstr ""
 
@@ -108,21 +108,21 @@ msgstr ""
 msgid "Password"
 msgstr ""
 
-#: lib/polkitInterceptor.js:368
+#: lib/polkitInterceptor.js:387
 msgid "Authorization Required"
 msgstr ""
 
-#: lib/polkitInterceptor.js:425
+#: lib/polkitInterceptor.js:450
 #, javascript-format
 msgid "Command: %s"
 msgstr ""
 
-#: lib/polkitInterceptor.js:431
+#: lib/polkitInterceptor.js:456
 #, javascript-format
 msgid "Action: %s"
 msgstr ""
 
-#: lib/polkitInterceptor.js:437
+#: lib/polkitInterceptor.js:462
 msgid "Target user: Administrator"
 msgstr ""
 
