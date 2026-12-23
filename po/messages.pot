@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 18:46+0530\n"
+"POT-Creation-Date: 2026-12-23 18:58+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -66,12 +66,12 @@ msgstr ""
 msgid "Bypass patterns"
 msgstr ""
 
-#: lib/dialogInterceptor.js:146 lib/polkitDialog.js:52
+#: lib/dialogInterceptor.js:146 lib/polkitDialog.js:51
 msgid "Authentication Required"
 msgstr ""
 
 #: lib/dialogInterceptor.js:149 lib/notificationManager.js:83
-#: lib/polkitDialog.js:157 lib/polkitInterceptor.js:335
+#: lib/polkitDialog.js:156 lib/polkitInterceptor.js:335
 msgid "Authenticate"
 msgstr ""
 
@@ -83,24 +83,24 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: lib/polkitDialog.js:58
+#: lib/polkitDialog.js:57
 #, javascript-format
 msgid "Requested by: %s"
 msgstr ""
 
-#: lib/polkitDialog.js:91
+#: lib/polkitDialog.js:90
 msgid "Administrator"
 msgstr ""
 
-#: lib/polkitDialog.js:152
+#: lib/polkitDialog.js:151
 msgid "Cancel"
 msgstr ""
 
-#: lib/polkitDialog.js:285
+#: lib/polkitDialog.js:284
 msgid "Sorry, that didn’t work. Please try again."
 msgstr ""
 
-#: lib/polkitDialog.js:302
+#: lib/polkitDialog.js:301
 msgid "Password"
 msgstr ""
 
