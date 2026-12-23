@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 13:30+0000\n"
+"POT-Creation-Date: 2026-12-23 21:06+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -27,8 +27,8 @@ msgstr ""
 
 #: prefs.js:60
 msgid ""
-"Notifications share a single source so multiple requests stack cleanly in "
-"the notification list."
+"Configure how deferred authorization notifications appear in the "
+"notification list."
 msgstr ""
 
 #: prefs.js:66
@@ -40,16 +40,15 @@ msgid "Show Action Buttons"
 msgstr ""
 
 #: prefs.js:73
-msgid "Show Authenticate / Unlock and Dismiss buttons on each notification"
+msgid "Show Authenticate and Dismiss buttons on each notification"
 msgstr ""
 
 #: prefs.js:79
-msgid "Show Extra Command and Action Details"
+msgid "Show Action ID Details"
 msgstr ""
 
 #: prefs.js:80
-msgid ""
-"Append command line, Polkit action ID, or target user details when available"
+msgid "Append Polkit action IDs to the notification body when available"
 msgstr ""
 
 #: prefs.js:86
@@ -58,7 +57,7 @@ msgstr ""
 
 #: prefs.js:88
 msgid ""
-"Add comma-separated app names, executables, prompt titles, or Polkit action "
+"Add comma-separated prompt titles, descriptions, app names, or Polkit action "
 "IDs that should open immediately."
 msgstr ""
 
@@ -66,12 +65,11 @@ msgstr ""
 msgid "Bypass patterns"
 msgstr ""
 
-#: lib/dialogInterceptor.js:146 lib/polkitDialog.js:51
+#: lib/dialogInterceptor.js:160
 msgid "Authentication Required"
 msgstr ""
 
-#: lib/dialogInterceptor.js:149 lib/notificationManager.js:83
-#: lib/polkitDialog.js:156 lib/polkitInterceptor.js:335
+#: lib/dialogInterceptor.js:163 lib/notificationManager.js:83
 msgid "Authenticate"
 msgstr ""
 
@@ -83,53 +81,13 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: lib/polkitDialog.js:57
-#, javascript-format
-msgid "Requested by: %s"
-msgstr ""
-
-#: lib/polkitDialog.js:90
-msgid "Administrator"
-msgstr ""
-
-#: lib/polkitDialog.js:151
-msgid "Cancel"
-msgstr ""
-
-#: lib/polkitDialog.js:284
-msgid "Sorry, that didn’t work. Please try again."
-msgstr ""
-
-#: lib/polkitDialog.js:301
-msgid "Password"
-msgstr ""
-
-#: lib/polkitInterceptor.js:332
-msgid "Authorization Required"
-msgstr ""
-
-#: lib/polkitInterceptor.js:398
-#, javascript-format
-msgid "Command: %s"
-msgstr ""
-
-#: lib/polkitInterceptor.js:404
-#, javascript-format
-msgid "Action: %s"
-msgstr ""
-
-#: lib/polkitInterceptor.js:411
-msgid "Target user: Administrator"
-msgstr ""
-
 #: shared/constants.js:6
 msgid "Normal"
 msgstr ""
 
 #: shared/constants.js:7
 msgid ""
-"Shows a brief toast banner and keeps the request stacked in the notification "
-"list"
+"Shows a brief toast banner and keeps the request in the notification list"
 msgstr ""
 
 #: shared/constants.js:11
@@ -138,7 +96,7 @@ msgstr ""
 
 #: shared/constants.js:12
 msgid ""
-"Shows a high-priority banner above normal notifications and stacks in the "
+"Shows a high-priority banner above normal notifications and keeps it in the "
 "list"
 msgstr ""
 
@@ -172,13 +130,12 @@ msgid ""
 msgstr ""
 
 #: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:18
-msgid "Show extra command and action details"
+msgid "Show extra action details"
 msgstr ""
 
 #: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:19
 msgid ""
-"Include command line, Polkit action ID, or target user details in the "
-"notification body when available."
+"Include Polkit action ID details in the notification body when available."
 msgstr ""
 
 #: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:24
@@ -187,6 +144,6 @@ msgstr ""
 
 #: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:25
 msgid ""
-"App names, executables, prompt titles, or Polkit action IDs that should open "
-"immediately instead of being deferred."
+"App names, prompt titles, descriptions, or Polkit action IDs that should "
+"open immediately instead of being deferred."
 msgstr ""

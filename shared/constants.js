@@ -4,12 +4,12 @@ export const URGENCY_OPTIONS = [
     {
         id: 'normal',
         title: N_('Normal'),
-        subtitle: N_('Shows a brief toast banner and keeps the request stacked in the notification list'),
+        subtitle: N_('Shows a brief toast banner and keeps the request in the notification list'),
     },
     {
         id: 'high',
         title: N_('High'),
-        subtitle: N_('Shows a high-priority banner above normal notifications and stacks in the list'),
+        subtitle: N_('Shows a high-priority banner above normal notifications and keeps it in the list'),
     },
     {
         id: 'critical',

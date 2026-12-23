@@ -57,7 +57,7 @@ export default class DeferAuthPopupPreferences extends ExtensionPreferences {
         const notifGroup = new Adw.PreferencesGroup({
             title: _('Notification Behavior'),
             description: _(
-                'Notifications share a single source so multiple requests stack cleanly in the notification list.'
+                'Configure how deferred authorization notifications appear in the notification list.'
             ),
         });
         page.add(notifGroup);
@@ -70,14 +70,14 @@ export default class DeferAuthPopupPreferences extends ExtensionPreferences {
 
         const buttonsRow = new Adw.SwitchRow({
             title: _('Show Action Buttons'),
-            subtitle: _('Show Authenticate / Unlock and Dismiss buttons on each notification'),
+            subtitle: _('Show Authenticate and Dismiss buttons on each notification'),
         });
         settings.bind('show-action-buttons', buttonsRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         notifGroup.add(buttonsRow);
 
         const detailsRow = new Adw.SwitchRow({
-            title: _('Show Extra Command and Action Details'),
-            subtitle: _('Append command line, Polkit action ID, or target user details when available'),
+            title: _('Show Action ID Details'),
+            subtitle: _('Append Polkit action IDs to the notification body when available'),
         });
         settings.bind('show-command-details', detailsRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         notifGroup.add(detailsRow);
@@ -85,7 +85,7 @@ export default class DeferAuthPopupPreferences extends ExtensionPreferences {
         const bypassGroup = new Adw.PreferencesGroup({
             title: _('Immediate Popups (Bypass Rules)'),
             description: _(
-                'Add comma-separated app names, executables, prompt titles, or Polkit action IDs that should open immediately.'
+                'Add comma-separated prompt titles, descriptions, app names, or Polkit action IDs that should open immediately.'
             ),
         });
         page.add(bypassGroup);

@@ -1,4 +1,4 @@
-<p>
+<p align="center">
   <img src="icons/defer-auth-popup.png" width="96" height="96" alt="Defer Authentication Popup icon">
 </p>
 
@@ -6,15 +6,15 @@
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
-A GNOME Shell extension that intercepts sudden password and authorization popups and stacks them as notifications. The modal password dialog only opens when you click the notification.
+A GNOME Shell extension that defers sudden password and authorization popups into notifications. The password prompt only opens when you click the notification.
 
 ## Features
 
-- **Polkit / Administrator prompts**: Registers a custom authentication agent on the system bus so concurrent requests do not block each other and full caller details are preserved.
-- **Stacked Notifications**: All deferred prompts share a single `"Authorization Requests"` notification source so GNOME Shell stacks them together in the notification shade.
-- **App & Reason Identification**: Resolves the requesting app and icon via running window PIDs, `.desktop` files, process ancestry, `pkexec` target program, and Polkit action metadata, and shows the popup's exact message and command/action details.
-- **Safe Dismissal**: Dismissing a notification cancels the underlying request so calling applications do not hang.
-- **Bypass Rules & Urgency**: Configure notification urgency (`normal`, `high`, `critical`), toggle action buttons and command details, and add comma-separated bypass patterns (`polkit`, `keyring`, `mount`, app names, executables, or action IDs) for prompts that should appear immediately.
+- **Deferred Prompt Dialogs**: Holds back GNOME Shell prompt dialog modals and opens them only when you click the notification.
+- **Notification Tray Integration**: Sends deferred prompts to `"Authorization Requests"` in the notification shade.
+- **Prompt Details**: Displays the dialog title, reason text, and Polkit action ID (plus calling app name and icon when available via window XID).
+- **Safe Dismissal**: Dismissing a notification cancels the underlying prompt so waiting applications do not hang.
+- **Bypass Rules & Urgency**: Configure notification urgency (`Normal`, `High`, `Critical`), toggle **Authenticate** / **Dismiss** action buttons and Polkit action ID details, and add comma-separated bypass patterns (prompt titles, descriptions, app names, or Polkit action IDs) for prompts that should open right away.
 
 ## Installation
 
@@ -24,17 +24,26 @@ A GNOME Shell extension that intercepts sudden password and authorization popups
 make install
 ```
 
-### Or from GNOME extensions
+Log out and back in (on Wayland), then enable:
+
+```bash
+gnome-extensions enable defer-authentication-popup@gnpaone.github.io
+gnome-extensions prefs defer-authentication-popup@gnpaone.github.io
+```
+
+### From GNOME Extensions
+
+Install from [extensions.gnome.org](https://extensions.gnome.org/)
 
 ## Testing
 
 After enabling the extension, trigger a Polkit prompt from a terminal:
 
 ```bash
-pkexec echo "Authorize"
+pkexec echo "Authorized!"
 ```
 
-A notification appears showing the requesting app and the authorization reason. Clicking the notification opens the password dialog.
+A notification appears showing the prompt details without stealing focus. Click the notification (or **Authenticate**) to open the password dialog, or click **Dismiss** to cancel it cleanly.
 
 ## Translations
 
@@ -53,4 +62,3 @@ make pot
 ## License
 
 GNU General Public License v3.0 or later — see [LICENSE](LICENSE).
-

@@ -1,7 +1,7 @@
 {
   "uuid": "defer-authentication-popup@gnpaone.github.io",
   "name": "Defer Authentication Popup",
-  "description": "Intercepts Polkit, Keyring, and Mount authorization popups and stacks them as notifications showing the requesting app and reason. The password prompt only opens when you click the notification.",
+  "description": "Defers GNOME Shell password and authorization prompt dialogs into notifications showing the prompt details. The modal dialog only opens when you click the notification.",
   "url": "https://github.com/gnpaone/defer-authentication-popup",
   "gettext-domain": "defer-authentication-popup@gnpaone.github.io",
   "settings-schema": "org.gnome.shell.extensions.defer-authentication-popup",
@@ -13,5 +13,5 @@
     "50",
     "51"
   ],
-  "version-name": "1.1"
+  "version-name": "1.2"
 }

@@ -15,14 +15,14 @@
 
     <key name="show-command-details" type="b">
       <default>true</default>
-      <summary>Show extra command and action details</summary>
-      <description>Include command line, Polkit action ID, or target user details in the notification body when available.</description>
+      <summary>Show extra action details</summary>
+      <description>Include Polkit action ID details in the notification body when available.</description>
     </key>
 
     <key name="bypass-rules" type="as">
       <default>[]</default>
       <summary>Bypass patterns for immediate prompts</summary>
-      <description>App names, executables, prompt titles, or Polkit action IDs that should open immediately instead of being deferred.</description>
+      <description>App names, prompt titles, descriptions, or Polkit action IDs that should open immediately instead of being deferred.</description>
     </key>
   </schema>
 </schemalist>
