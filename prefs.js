@@ -6,10 +6,6 @@ import { ExtensionPreferences, gettext as _ } from 'resource:///org/gnome/Shell/
 
 import { URGENCY_OPTIONS } from './shared/constants.js';
 
-function bindSwitchRow(row, settings, key) {
-    settings.bind(key, row, 'active', Gio.SettingsBindFlags.DEFAULT);
-}
-
 function bindComboRow(row, settings, key, options) {
     const model = new Gtk.StringList();
     for (const opt of options)
@@ -24,9 +20,7 @@ function bindComboRow(row, settings, key, options) {
         try {
             if (row.selected !== idx)
                 row.selected = idx;
-            const selected = options[idx];
-            if (selected?.subtitle)
-                row.subtitle = _(selected.subtitle);
+            row.subtitle = _(options[idx].subtitle);
         } finally {
             syncing = false;
         }
@@ -40,8 +34,7 @@ function bindComboRow(row, settings, key, options) {
         const opt = options[row.selected];
         if (!opt)
             return;
-        if (opt.subtitle)
-            row.subtitle = _(opt.subtitle);
+        row.subtitle = _(opt.subtitle);
         if (settings.get_string(key) !== opt.id)
             settings.set_string(key, opt.id);
     });
@@ -50,7 +43,7 @@ function bindComboRow(row, settings, key, options) {
     return () => settings.disconnect(sigId);
 }
 
-export default class DeferredAuthNotificationsPreferences extends ExtensionPreferences {
+export default class DeferAuthPopupPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const settings = this.getSettings();
         const cleanupFns = [];
@@ -61,7 +54,6 @@ export default class DeferredAuthNotificationsPreferences extends ExtensionPrefe
         });
         window.add(page);
 
-        // Notification Behavior
         const notifGroup = new Adw.PreferencesGroup({
             title: _('Notification Behavior'),
             description: _(
@@ -80,17 +72,16 @@ export default class DeferredAuthNotificationsPreferences extends ExtensionPrefe
             title: _('Show Action Buttons'),
             subtitle: _('Show Authenticate / Unlock and Dismiss buttons on each notification'),
         });
-        bindSwitchRow(buttonsRow, settings, 'show-action-buttons');
+        settings.bind('show-action-buttons', buttonsRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         notifGroup.add(buttonsRow);
 
         const detailsRow = new Adw.SwitchRow({
             title: _('Show Extra Command and Action Details'),
             subtitle: _('Append command line, Polkit action ID, or target user details when available'),
         });
-        bindSwitchRow(detailsRow, settings, 'show-command-details');
+        settings.bind('show-command-details', detailsRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         notifGroup.add(detailsRow);
 
-        // Bypass Rules
         const bypassGroup = new Adw.PreferencesGroup({
             title: _('Immediate Popups (Bypass Rules)'),
             description: _(
@@ -104,23 +95,22 @@ export default class DeferredAuthNotificationsPreferences extends ExtensionPrefe
             show_apply_button: true,
         });
 
-        const syncBypassFromSettings = () => {
+        const syncBypass = () => {
             const text = settings.get_strv('bypass-rules').join(', ');
             if (bypassEntry.text !== text)
                 bypassEntry.text = text;
         };
-        syncBypassFromSettings();
+        syncBypass();
 
-        const saveBypass = () => {
+        bypassEntry.connect('apply', () => {
             const rules = bypassEntry.text
                 .split(',')
                 .map(s => s.trim())
                 .filter(Boolean);
             settings.set_strv('bypass-rules', rules);
-        };
+        });
 
-        bypassEntry.connect('apply', saveBypass);
-        const bypassSig = settings.connect('changed::bypass-rules', syncBypassFromSettings);
+        const bypassSig = settings.connect('changed::bypass-rules', syncBypass);
         cleanupFns.push(() => settings.disconnect(bypassSig));
         bypassGroup.add(bypassEntry);
 

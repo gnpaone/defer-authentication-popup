@@ -51,7 +51,6 @@ jobs:
           extra-source: |
             lib
             shared
-            icons
             LICENSE
           username: ${{ secrets.EGO_USERNAME }}
           password: ${{ secrets.EGO_PASSWORD }}

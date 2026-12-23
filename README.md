@@ -1,5 +1,5 @@
 <p>
-  <img src="icons/defer-auth-popup.svg" width="96" height="96" alt="Defer Authentication Popup icon">
+  <img src="icons/defer-auth-popup.png" width="96" height="96" alt="Defer Authentication Popup icon">
 </p>
 
 # Defer Authentication Popup

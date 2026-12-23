@@ -13,7 +13,6 @@ build:
 		--gettext-domain=$(UUID) \
 		--extra-source=lib \
 		--extra-source=shared \
-		--extra-source=icons \
 		--extra-source=LICENSE
 
 install: build
