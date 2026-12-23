@@ -4,8 +4,6 @@
 
 # Defer Authentication Popup
 
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-
 A GNOME Shell extension that defers sudden password and authorization popups into notifications. The password prompt only opens when you click the notification.
 
 ## Features
@@ -33,7 +31,7 @@ gnome-extensions prefs defer-authentication-popup@gnpaone.github.io
 
 ### From GNOME Extensions
 
-[![Get it on GNOME Extensions](https://img.shields.io/badge/Get%20it%20on-GNOME%20Extensions-4A86CF?logo=gnome&logoColor=white)](https://extensions.gnome.org/extension/12393/defer-authentication-popup/) ![Gnome Extensions Version](https://img.shields.io/gnome-extensions/v/defer-authentication-popup%40gnpaone.github.io) ![Gnome Extensions Downloads](https://img.shields.io/gnome-extensions/dt/defer-authentication-popup%40gnpaone.github.io)
+[![Get it on GNOME Extensions](https://img.shields.io/badge/Get%20it%20on-GNOME%20Extensions-4A86CF?logo=gnome&logoColor=white)](https://extensions.gnome.org/extension/12393/defer-authentication-popup/) [![Gnome Extensions Version](https://img.shields.io/gnome-extensions/v/defer-authentication-popup%40gnpaone.github.io)](https://extensions.gnome.org/extension/12393/defer-authentication-popup/) [![Gnome Extensions Downloads](https://img.shields.io/gnome-extensions/dt/defer-authentication-popup%40gnpaone.github.io)](https://extensions.gnome.org/extension/12393/defer-authentication-popup/)
 
 ## Testing
 
