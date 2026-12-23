@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 15:20+0000\n"
+"POT-Creation-Date: 2026-12-23 18:46+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,112 +17,108 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: prefs.js:59
+#: prefs.js:52
 msgid "Defer Authentication Popup"
 msgstr ""
 
-#: prefs.js:66
+#: prefs.js:58
 msgid "Notification Behavior"
 msgstr ""
 
-#: prefs.js:68
+#: prefs.js:60
 msgid ""
 "Notifications share a single source so multiple requests stack cleanly in "
 "the notification list."
 msgstr ""
 
-#: prefs.js:74
+#: prefs.js:66
 msgid "Notification Urgency"
 msgstr ""
 
-#: prefs.js:80
+#: prefs.js:72
 msgid "Show Action Buttons"
 msgstr ""
 
-#: prefs.js:81
+#: prefs.js:73
 msgid "Show Authenticate / Unlock and Dismiss buttons on each notification"
 msgstr ""
 
-#: prefs.js:87
+#: prefs.js:79
 msgid "Show Extra Command and Action Details"
 msgstr ""
 
-#: prefs.js:88
+#: prefs.js:80
 msgid ""
 "Append command line, Polkit action ID, or target user details when available"
 msgstr ""
 
-#: prefs.js:95
+#: prefs.js:86
 msgid "Immediate Popups (Bypass Rules)"
 msgstr ""
 
-#: prefs.js:97
+#: prefs.js:88
 msgid ""
-"Add comma-separated app names, executables, prompt types (polkit, keyring, "
-"mount), or Polkit action IDs that should open immediately."
+"Add comma-separated app names, executables, prompt titles, or Polkit action "
+"IDs that should open immediately."
 msgstr ""
 
-#: prefs.js:103
+#: prefs.js:94
 msgid "Bypass patterns"
 msgstr ""
 
-#: lib/dialogInterceptor.js:163 lib/dialogInterceptor.js:255
-msgid "Unlock"
+#: lib/dialogInterceptor.js:146 lib/polkitDialog.js:52
+msgid "Authentication Required"
+msgstr ""
+
+#: lib/dialogInterceptor.js:149 lib/notificationManager.js:83
+#: lib/polkitDialog.js:157 lib/polkitInterceptor.js:335
+msgid "Authenticate"
 msgstr ""
 
 #: lib/notificationManager.js:27
 msgid "Authorization Requests"
 msgstr ""
 
-#: lib/notificationManager.js:92 lib/polkitDialog.js:158
-#: lib/polkitInterceptor.js:390
-msgid "Authenticate"
-msgstr ""
-
-#: lib/notificationManager.js:93
+#: lib/notificationManager.js:84
 msgid "Dismiss"
 msgstr ""
 
-#: lib/polkitDialog.js:51
-msgid "Authentication Required"
-msgstr ""
-
-#: lib/polkitDialog.js:59
+#: lib/polkitDialog.js:58
 #, javascript-format
 msgid "Requested by: %s"
 msgstr ""
 
-#: lib/polkitDialog.js:92
+#: lib/polkitDialog.js:91
 msgid "Administrator"
 msgstr ""
 
-#: lib/polkitDialog.js:153
+#: lib/polkitDialog.js:152
 msgid "Cancel"
 msgstr ""
 
-#: lib/polkitDialog.js:289
+#: lib/polkitDialog.js:285
 msgid "Sorry, that didn’t work. Please try again."
 msgstr ""
 
-#: lib/polkitDialog.js:306
+#: lib/polkitDialog.js:302
 msgid "Password"
 msgstr ""
 
-#: lib/polkitInterceptor.js:387
+#: lib/polkitInterceptor.js:332
 msgid "Authorization Required"
 msgstr ""
 
-#: lib/polkitInterceptor.js:450
+#: lib/polkitInterceptor.js:398
 #, javascript-format
 msgid "Command: %s"
 msgstr ""
 
-#: lib/polkitInterceptor.js:456
+#: lib/polkitInterceptor.js:404
 #, javascript-format
 msgid "Action: %s"
 msgstr ""
 
-#: lib/polkitInterceptor.js:462
+#: lib/polkitInterceptor.js:411
 msgid "Target user: Administrator"
 msgstr ""
 
@@ -156,72 +152,41 @@ msgid ""
 msgstr ""
 
 #: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:6
-msgid "Intercept Polkit authorization prompts"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:7
-msgid ""
-"Defer administrator authentication popups (pkexec, package installs, system "
-"settings, disk operations) into stacked notifications until clicked."
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:12
-msgid "Intercept Keyring and SSH unlock prompts"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:13
-msgid ""
-"Defer GNOME Keyring and SSH private key unlock dialogs into stacked "
-"notifications until clicked."
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:18
-msgid "Intercept encrypted mount password prompts"
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:19
-msgid ""
-"Defer encrypted volume and network mount password dialogs into stacked "
-"notifications until clicked."
-msgstr ""
-
-#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:24
 msgid "Notification urgency level"
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:25
+#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:7
 msgid ""
 "Controls banner behavior for deferred authorization notifications: 'normal', "
 "'high', or 'critical'."
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:30
+#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:12
 msgid "Show Authenticate and Dismiss buttons on notifications"
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:31
+#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:13
 msgid ""
 "Include explicit Authenticate and Dismiss action buttons on each deferred "
 "authorization notification."
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:36
+#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:18
 msgid "Show extra command and action details"
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:37
+#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:19
 msgid ""
 "Include command line, Polkit action ID, or target user details in the "
 "notification body when available."
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:42
+#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:24
 msgid "Bypass patterns for immediate prompts"
 msgstr ""
 
-#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:43
+#: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:25
 msgid ""
-"Polkit action IDs, app names, or executable names (case-insensitive "
-"substring or exact match) that should show the password dialog immediately "
-"instead of being deferred."
+"App names, executables, prompt titles, or Polkit action IDs that should open "
+"immediately instead of being deferred."
 msgstr ""

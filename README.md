@@ -11,8 +11,6 @@ A GNOME Shell extension that intercepts sudden password and authorization popups
 ## Features
 
 - **Polkit / Administrator prompts**: Registers a custom authentication agent on the system bus so concurrent requests do not block each other and full caller details are preserved.
-- **Keyring & SSH prompts**: Intercepts `KeyringDialog` before it grabs focus.
-- **Encrypted Volume & Mount prompts**: Intercepts `ShellMountPasswordDialog` before it grabs focus.
 - **Stacked Notifications**: All deferred prompts share a single `"Authorization Requests"` notification source so GNOME Shell stacks them together in the notification shade.
 - **App & Reason Identification**: Resolves the requesting app and icon via running window PIDs, `.desktop` files, process ancestry, `pkexec` target program, and Polkit action metadata, and shows the popup's exact message and command/action details.
 - **Safe Dismissal**: Dismissing a notification cancels the underlying request so calling applications do not hang.
@@ -55,3 +53,4 @@ make pot
 ## License
 
 GNU General Public License v3.0 or later — see [LICENSE](LICENSE).
+

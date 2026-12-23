@@ -1,24 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
   <schema id="org.gnome.shell.extensions.defer-authentication-popup" path="/org/gnome/shell/extensions/defer-authentication-popup/">
-    <key name="intercept-polkit" type="b">
-      <default>true</default>
-      <summary>Intercept Polkit authorization prompts</summary>
-      <description>Defer administrator authentication popups (pkexec, package installs, system settings, disk operations) into stacked notifications until clicked.</description>
-    </key>
-
-    <key name="intercept-keyring" type="b">
-      <default>true</default>
-      <summary>Intercept Keyring and SSH unlock prompts</summary>
-      <description>Defer GNOME Keyring and SSH private key unlock dialogs into stacked notifications until clicked.</description>
-    </key>
-
-    <key name="intercept-mount" type="b">
-      <default>true</default>
-      <summary>Intercept encrypted mount password prompts</summary>
-      <description>Defer encrypted volume and network mount password dialogs into stacked notifications until clicked.</description>
-    </key>
-
     <key name="notification-urgency" type="s">
       <default>'normal'</default>
       <summary>Notification urgency level</summary>
@@ -40,7 +22,7 @@
     <key name="bypass-rules" type="as">
       <default>[]</default>
       <summary>Bypass patterns for immediate prompts</summary>
-      <description>Polkit action IDs, app names, or executable names (case-insensitive substring or exact match) that should show the password dialog immediately instead of being deferred.</description>
+      <description>App names, executables, prompt titles, or Polkit action IDs that should open immediately instead of being deferred.</description>
     </key>
   </schema>
 </schemalist>

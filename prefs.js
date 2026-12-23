@@ -85,7 +85,7 @@ export default class DeferAuthPopupPreferences extends ExtensionPreferences {
         const bypassGroup = new Adw.PreferencesGroup({
             title: _('Immediate Popups (Bypass Rules)'),
             description: _(
-                'Add comma-separated app names, executables, prompt types (polkit, keyring, mount), or Polkit action IDs that should open immediately.'
+                'Add comma-separated app names, executables, prompt titles, or Polkit action IDs that should open immediately.'
             ),
         });
         page.add(bypassGroup);
