@@ -33,7 +33,7 @@ gnome-extensions prefs defer-authentication-popup@gnpaone.github.io
 
 ### From GNOME Extensions
 
-Install from [extensions.gnome.org](https://extensions.gnome.org/)
+[![Get it on GNOME Extensions](https://img.shields.io/badge/Get%20it%20on-GNOME%20Extensions-4A86CF?logo=gnome&logoColor=white)](https://extensions.gnome.org/extension/12393/defer-authentication-popup/) ![Gnome Extensions Version](https://img.shields.io/gnome-extensions/v/defer-authentication-popup%40gnpaone.github.io) ![Gnome Extensions Downloads](https://img.shields.io/gnome-extensions/dt/defer-authentication-popup%40gnpaone.github.io)
 
 ## Testing
 
