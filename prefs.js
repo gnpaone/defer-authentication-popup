@@ -79,7 +79,7 @@ export default class DeferAuthPopupPreferences extends ExtensionPreferences {
             title: _('Show Action ID Details'),
             subtitle: _('Append Polkit action IDs to the notification body when available'),
         });
-        settings.bind('show-command-details', detailsRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+        settings.bind('show-action-id', detailsRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         notifGroup.add(detailsRow);
 
         const bypassGroup = new Adw.PreferencesGroup({

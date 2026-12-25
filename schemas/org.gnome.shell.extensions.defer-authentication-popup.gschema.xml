@@ -13,10 +13,10 @@
       <description>Include explicit Authenticate and Dismiss action buttons on each deferred authorization notification.</description>
     </key>
 
-    <key name="show-command-details" type="b">
+    <key name="show-action-id" type="b">
       <default>true</default>
-      <summary>Show extra action details</summary>
-      <description>Include Polkit action ID details in the notification body when available.</description>
+      <summary>Show Polkit action ID details</summary>
+      <description>Include the Polkit action ID in the notification body when available.</description>
     </key>
 
     <key name="bypass-rules" type="as">
