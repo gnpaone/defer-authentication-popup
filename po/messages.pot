@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 15:45+0000\n"
+"POT-Creation-Date: 2026-12-25 07:31+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -69,7 +69,7 @@ msgstr ""
 msgid "Authentication Required"
 msgstr ""
 
-#: lib/dialogInterceptor.js:160 lib/notificationManager.js:82
+#: lib/dialogInterceptor.js:160 lib/notificationManager.js:83
 msgid "Authenticate"
 msgstr ""
 
@@ -77,7 +77,7 @@ msgstr ""
 msgid "Authorization Requests"
 msgstr ""
 
-#: lib/notificationManager.js:83
+#: lib/notificationManager.js:84
 msgid "Dismiss"
 msgstr ""
 
@@ -130,12 +130,11 @@ msgid ""
 msgstr ""
 
 #: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:18
-msgid "Show extra action details"
+msgid "Show Polkit action ID details"
 msgstr ""
 
 #: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:19
-msgid ""
-"Include Polkit action ID details in the notification body when available."
+msgid "Include the Polkit action ID in the notification body when available."
 msgstr ""
 
 #: schemas/org.gnome.shell.extensions.defer-authentication-popup.gschema.xml:24
